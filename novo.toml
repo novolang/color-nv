@@ -1,6 +1,6 @@
 [package]
 name        = "color-nv"
-version     = "0.1.1"
+version     = "0.1.2"
 description = "Colour as a value in a named space: sRGB in bytes and in floats, linear RGB, HSL, HSV, CIE XYZ, CIE Lab and Oklab with the gamma story written down, alpha kept separate from the space it is beside, the CSS hex and functional forms read and written, mixing and ramps in whichever space the caller names, and the WCAG contrast ratio with its thresholds as functions rather than constants to remember."
 license     = "Apache-2.0"
 
@@ -25,7 +25,7 @@ maintainers = ["novo-lang"]
 # so this is the only one there is evidence for.  The sources use no
 # 0.9.x-only construct, so an older toolchain may well take them.
 # Nobody has run one.
-novo        = ">= 0.9.1"
+novo        = ">= 0.23.0"
 
 # This is a library.  It has no `main`, so `novo pkg build` type-checks
 # and effect-checks every module under `src/` and writes no binary.

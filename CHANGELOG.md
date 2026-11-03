@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — 2026-11-03
+
+This release requires novo 0.23.0 or later.
+
 ## 0.1.1 — 2026-09-18
 
 The documentation and comments in plain prose; no signature changed.
