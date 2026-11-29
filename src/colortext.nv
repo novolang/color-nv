@@ -323,22 +323,6 @@ fn all_letters(s: Str) -> Bool
             letters = false
     letters
 
-// The value of one hexadecimal digit, or -1 for a byte that is not one.
-//
-// Upper case is accepted.  `#C0FFEE` is a `#` form with six
-// hexadecimal digits and CSS reads it.  This module is strict about the
-// shape of a colour, such as a missing `#` or a name in the wrong case,
-// and not about the case of a hex digit, which carries no information.
-fn hex_value(b: Int) -> Int
-    if b >= 48 and b <= 57
-        b - 48
-    elif b >= 97 and b <= 102
-        b - 87
-    elif b >= 65 and b <= 70
-        b - 55
-    else
-        -1
-
 // The offset of the first byte after the `#` that is not a hexadecimal
 // digit, or -1 when every one of them is.
 //
@@ -347,14 +331,19 @@ fn hex_value(b: Int) -> Int
 fn first_bad_digit(s: Str) -> Int
     var bad = -1
     for i in 1..str.len(s)
-        if hex_value(str.byte_at_or(s, i, 0)) < 0
+        if ascii.hex_value(str.byte_at_or(s, i, 0)) < 0
             bad = i
             break
     bad
 
 // One hexadecimal digit of the input, as a number.
+//
+// Upper case is accepted.  `#C0FFEE` is a `#` form with six
+// hexadecimal digits and CSS reads it.  This module is strict about the
+// shape of a colour, such as a missing `#` or a name in the wrong case,
+// and not about the case of a hex digit, which carries no information.
 fn nibble(s: Str, i: Int) -> Int
-    hex_value(str.byte_at_or(s, i, 0))
+    ascii.hex_value(str.byte_at_or(s, i, 0))
 
 // Two adjacent digits as one byte.
 fn pair_at(s: Str, i: Int) -> Int

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3 — 2026-11-29
+
+### Changed
+
+- The private `hex_value` of `colortext` is `ascii.hex_value`, 11 lines.  No signature or answer of the package changed.
+- The toolchain floor is 0.26.3, the release that has these calls.
+
 ## 0.1.2 — 2026-11-03
 
 This release requires novo 0.23.0 or later.
